@@ -10,6 +10,7 @@ const kindStyle: Record<WritingKind, string> = {
   Paper: "border-orange/35 bg-orange/10 text-orange",
   Talk: "border-green/35 bg-green/10 text-green",
   Interview: "border-yellow/35 bg-yellow/10 text-yellow",
+  Quote: "border-red/35 bg-red/10 text-red",
 };
 
 const PAGE_SIZE = 5;
@@ -94,8 +95,8 @@ export default function Writing() {
   return (
     <Section id="writing" title="Writing & Talks">
       <p className="mb-5 max-w-[60ch] text-cream-2">
-        Talks, interviews, articles, blog posts, customer stories, papers, and
-        patents.
+        Talks, interviews, articles, blog posts, customer stories and quotes,
+        papers, and patents.
       </p>
 
       {pages.map((pageItems, p) => (
