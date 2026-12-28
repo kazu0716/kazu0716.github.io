@@ -590,6 +590,10 @@ export const writing: WritingItem[] = [
     outlet: "US Patent 11,582,142 (co-inventor) — NTT Communications Corporation",
     date: "2023-02",
     kind: "Patent",
+    links: [
+      { label: "JP 6416839", url: "https://patents.google.com/patent/JP6416839B2/en" },
+      { label: "EP 3499814", url: "https://patents.google.com/patent/EP3499814B1/en" },
+    ],
   },
   {
     title: "Google Cloud で、決まった時刻にjobを実行する、2つの方法",

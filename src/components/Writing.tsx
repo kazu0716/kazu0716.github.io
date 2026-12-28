@@ -70,7 +70,7 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative z-10 border-b border-dotted border-cream-4/50 text-cream-2 transition-colors hover:border-blue hover:text-blue"
+                  className="relative z-10 whitespace-nowrap border-b border-dotted border-cream-4/50 text-cream-2 transition-colors hover:border-blue hover:text-blue"
                 >
                   {link.label} ↗
                 </a>
