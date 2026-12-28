@@ -3,13 +3,18 @@ export type SkillGroup = {
   items: string[];
 };
 
+/** A bullet; `links` point to public evidence for it. */
+export type Highlight =
+  | string
+  | { text: string; links: { label: string; url: string }[] };
+
 /** One stint within an org; name is the full title, with the focus area if needed. */
 export type Position = {
   name: string;
   period: string;
   /** e.g. "concurrent" for a role held alongside another. */
   note?: string;
-  highlights: string[];
+  highlights: Highlight[];
 };
 
 /** One org, rendered as a timeline of positions (newest first). */
@@ -202,6 +207,7 @@ export const experience: Experience[] = [
       {
         name: "Cloud Architect",
         period: "Oct 2019 — May 2021",
+        note: "full-time from Mar 2021",
         highlights: [
           "Led cloud adoption strategy across AWS and GCP, focusing on security architecture and enterprise-scale rollout.",
           "Advised engineers across the Recruit group on cloud-native architecture.",
@@ -211,7 +217,7 @@ export const experience: Experience[] = [
         name: "Lead Site Reliability Engineer",
         period: "Mar 2019 — Mar 2021",
         highlights: [
-          "Started and led the SRE team for two matchmaking services, Zexy Enmusubi and Zexy Koimusubi.",
+          "Started and led the SRE team for two matchmaking services, Zexy Enmusubi and Zexy Koimusubi; promoted in 2019 for building the team and introducing monitoring.",
           "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency; the data migration involved Aurora and Redis.",
           "Established monitoring and alert response practices across the services, and tuned application performance.",
           "Served as the team's Scrum Master and analyzed its ways of working.",
@@ -221,10 +227,21 @@ export const experience: Experience[] = [
         name: "Software Engineer",
         period: "Oct 2018 — Mar 2019",
         highlights: [
+          {
+            text: "Designed, built from scratch (Python, Flask), and operated the AI-based fraud detection system for Zexy Enmusubi, launched in March 2019. It built on my log analysis in Splunk and used image matching to find images reused by fraudulent users.",
+            links: [
+              {
+                label: "Nikkei",
+                url: "https://www.nikkei.com/article/DGXMZO42393730T10C19A3000000/",
+              },
+              {
+                label: "image matching post",
+                url: "https://kazu0716.hatenablog.com/entry/2018/12/02/212419",
+              },
+            ],
+          },
           "Developed new features for Zexy Enmusubi and Zexy Koimusubi, with Spring Boot on the backend and React on the frontend.",
           "Migrated full-text search from the database to Elasticsearch.",
-          "Built bot detection that identifies unauthorized user access, based on log analysis in Splunk.",
-          "Built a system from scratch with Flask, and worked with Aurora and Redis.",
         ],
       },
       {
@@ -245,9 +262,17 @@ export const experience: Experience[] = [
     positions: [
       {
         name: "Network Research Engineer",
-        period: "Jul 2015 — Sep 2017",
+        period: "Aug 2015 — Sep 2017",
         highlights: [
-          "Led the design and development of a traffic control system for DDoS protection, cloud WAF, and content caching; the method is described in a published patent application.",
+          {
+            text: "Led a sub-team working with engineers in Myanmar to design and develop a traffic control system for DDoS protection, cloud WAF, and content caching. Co-invented the patented method.",
+            links: [
+              {
+                label: "US 11,582,142",
+                url: "https://patents.google.com/patent/US11582142B2/en",
+              },
+            ],
+          },
           "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications.",
           "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers, analyzing DDoS attacks with NetFlow / sFlow.",
           "Built systems from scratch with Flask, developed a system for operating network protocols with Django, and set up IPsec connections.",
@@ -255,18 +280,24 @@ export const experience: Experience[] = [
       },
       {
         name: "Infrastructure Engineer",
-        period: "Jul 2013 — Sep 2017",
+        period: "Aug 2013 — Sep 2017",
         note: "concurrent, ~20% time",
         highlights: [
-          "Designed and built two internal on-premises platforms from scratch: a VMware-based IaaS and a Kubernetes-based container platform — both adopted as long-running production infrastructure. Also managed the container platform project.",
-          "Operated email, DNS, NTP, and KVM servers.",
+          "Designed and built two on-premises platforms from scratch: a VMware-based IaaS and, as team leader, a Kubernetes-based container platform. Both were long-running production environments for the research engineering department, used for research and for evaluations by other departments.",
+          {
+            text: "Designed, built, and operated network and server infrastructure in AS38639 as both an individual contributor and a team leader. Operated email, DNS, NTP, and KVM servers.",
+            links: [
+              { label: "AS38639", url: "https://bgp.he.net/AS38639" },
+            ],
+          },
         ],
       },
       {
         name: "Security Research Engineer",
-        period: "Apr 2013 — Jun 2015",
+        period: "Aug 2013 — Jul 2015",
         highlights: [
           "Designed, developed, and operated a system for collecting and analyzing cyber-attack traffic, and reported the analysis results internally.",
+          "Managed team members at overseas branches building systems to collect cyber-attack traffic worldwide.",
           "Collected honeypot logs with Fluentd and made them available for analysis in Elasticsearch and Kibana.",
         ],
       },
@@ -536,6 +567,14 @@ export const writing: WritingItem[] = [
     lang: "ja",
   },
   {
+    title:
+      "Communication control method, communication control device, and computer program",
+    url: "https://patents.google.com/patent/US11582142B2/en",
+    outlet: "US Patent 11,582,142 (co-inventor) — NTT Communications Corporation",
+    date: "2023-02",
+    kind: "Patent",
+  },
+  {
     title: "Google Cloud で、決まった時刻にjobを実行する、2つの方法",
     url: "https://zenn.dev/google_cloud_jp/articles/e35fbe793efb5b",
     outlet: "Zenn (Google Cloud Japan)",
@@ -551,14 +590,6 @@ export const writing: WritingItem[] = [
     date: "2022-05",
     kind: "Blog",
     lang: "ja",
-  },
-  {
-    title:
-      "Communication control method, communication control device, and computer program",
-    url: "https://patents.google.com/patent/US20210306253A1/en",
-    outlet: "US Patent Application — NTT Communications Corporation",
-    date: "2021-09",
-    kind: "Patent",
   },
   {
     title: "serverless frameworkを使って、cloud functionを立ち上げてみた",
