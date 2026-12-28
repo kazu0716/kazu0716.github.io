@@ -28,7 +28,7 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
           {item.date}
         </span>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <span
               className={`shrink-0 rounded-md border px-1.5 py-px font-mono text-[0.7rem] uppercase tracking-wider ${kindStyle[item.kind]}`}
@@ -63,9 +63,9 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
             {item.outlet}
             {item.links?.map((link) => (
               <span key={link.url}>
-                <span aria-hidden="true" className="mx-1.5">
+                <span aria-hidden="true" className="ml-1.5">
                   ·
-                </span>
+                </span>{" "}
                 <a
                   href={link.url}
                   target="_blank"
