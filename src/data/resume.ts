@@ -107,7 +107,7 @@ export const navItems = [
 export const about: string[] = [
   "I'm a software engineer specializing in AI infrastructure — GPU clusters and ML platforms. At Turing, I joined the MLOps team in October 2025 and moved to the infrastructure team in July 2026. Our small team builds and operates 1,000+ GPUs of Slurm-based training infrastructure across on-prem, a domestic GPU cloud, AWS, and Google Cloud for fully autonomous driving development.",
   "Before Turing, I worked across SRE at Splunk (Cisco), ML platform engineering at Preferred Networks on MATLANTIS, customer engineering at Google Cloud, and backend / SRE / security engineering at Recruit and NTT Communications.",
-  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, Europe, and Asia.",
+  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, Europe, Asia, and Australia.",
 ];
 
 export const experience: Experience[] = [
@@ -145,15 +145,15 @@ export const experience: Experience[] = [
     org: "Splunk (Cisco)",
     orgUrl: "https://www.splunk.com/",
     period: "Jun 2024 — Sep 2025",
-    location: "Tokyo",
+    location: "Tokyo (Sydney & US teams)",
     positions: [
       {
         name: "Senior Site Reliability Engineer",
         period: "Jun 2024 — Sep 2025",
         highlights: [
-          "Maintained and improved Splunk Cloud infrastructure across AWS, GCP, and Azure.",
+          "Worked from Tokyo as the first Japan-based SRE on the Sydney-based APAC team. Later also joined the US-based Fulfillment Engineering team as its first engineer in APAC, and served on both teams concurrently until I left.",
+          "Maintained and improved Splunk Cloud infrastructure across AWS, GCP, and Azure. Automated upgrades and delivery, and built health checks on Argo Workflows with internal CLI tools in Python and Go.",
           "Designed the Professional Services delivery menu for provisioning ISMAP-compliant Splunk Cloud instances (Japanese government cloud security program).",
-          "Automated operational workflows and improved system reliability while concurrently serving on the Fulfillment Engineering team.",
           "Supported the operation of customer environments with account managers, solution engineers, Professional Services, and Technical Support.",
           "Contributed to incident response and operational excellence across APAC.",
         ],
@@ -283,13 +283,14 @@ export const experience: Experience[] = [
         period: "Aug 2013 — Sep 2017",
         note: "concurrent, ~20% time",
         highlights: [
-          "Designed and built two on-premises platforms from scratch: a VMware-based IaaS and, as team leader, a Kubernetes-based container platform. Both were long-running production environments for the research engineering department, used for research and for evaluations by other departments.",
+          "As team leader, designed, built, and operated a Kubernetes-based container platform from scratch. It was a long-running production environment for the research engineering department, used for research and for evaluations by other departments.",
           {
             text: "Designed, built, and operated network and server infrastructure in AS38639 as both an individual contributor and a team leader. Operated email, DNS, NTP, and KVM servers.",
             links: [
               { label: "AS38639", url: "https://bgp.he.net/AS38639" },
             ],
           },
+          "In my first year, built and operated a VMware-based replica of NTT Com's Biz Hosting Enterprise Cloud (renamed Enterprise Cloud in 2015, also known as ECL 1.0), including racking and other physical work. Like the Kubernetes platform, it was a long-running production environment for research and evaluations.",
         ],
       },
       {
