@@ -9,6 +9,7 @@ const kindStyle: Record<WritingKind, string> = {
   Patent: "border-purple/35 bg-purple/10 text-purple",
   Paper: "border-orange/35 bg-orange/10 text-orange",
   Talk: "border-green/35 bg-green/10 text-green",
+  Interview: "border-yellow/35 bg-yellow/10 text-yellow",
 };
 
 const PAGE_SIZE = 5;
@@ -36,13 +37,14 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
             {item.lang === "ja" && (
               <span
                 className="shrink-0 rounded-md border border-cream-4/40 bg-cream-4/10 px-1.5 py-px font-mono text-[0.7rem] uppercase tracking-wider text-cream-3"
-                title="Written in Japanese only"
+                title="Available in Japanese only"
               >
                 JA only
               </span>
             )}
             <a
               href={item.url}
+              lang={item.lang}
               target="_blank"
               rel="noopener noreferrer"
               className="peer text-cream-1 transition-colors after:absolute after:inset-0 hover:text-blue focus-visible:text-blue"
@@ -92,7 +94,7 @@ export default function Writing() {
   return (
     <Section id="writing" title="Writing & Talks">
       <p className="mb-5 max-w-[60ch] text-cream-2">
-        Conference talks, articles, blog posts, customer stories, papers, and
+        Talks, interviews, articles, blog posts, customer stories, papers, and
         patents.
       </p>
 

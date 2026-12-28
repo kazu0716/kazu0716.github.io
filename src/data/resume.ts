@@ -3,25 +3,30 @@ export type SkillGroup = {
   items: string[];
 };
 
-/** A stint on one team within the same org and role (an internal move). */
-export type Team = {
+/** One stint within an org: a team under the same role, or a separate role. */
+export type Position = {
   name: string;
   period: string;
+  /** e.g. "concurrent" for a role held alongside another. */
+  note?: string;
   highlights: string[];
 };
 
 type ExperienceBase = {
-  role: string;
   org: string;
   orgUrl?: string;
   period: string;
   location: string;
 };
 
-/** Either a single position with highlights, or the same role across
- *  several teams (newest first) — rendered as a timeline under one org. */
+/** Either a single role with highlights, or several positions in one org
+ *  (newest first) rendered as a timeline. With positions, set `role` only
+ *  when it stayed the same throughout; otherwise the org is the heading. */
 export type Experience = ExperienceBase &
-  ({ highlights: string[]; teams?: never } | { teams: Team[]; highlights?: never });
+  (
+    | { role: string; highlights: string[]; positions?: never }
+    | { role?: string; positions: Position[]; highlights?: never }
+  );
 
 export type Project = {
   name: string;
@@ -43,7 +48,7 @@ export type OSSContribution = {
   tags: string[];
 };
 
-export type WritingKind = "Article" | "Blog" | "Patent" | "Paper" | "Talk";
+export type WritingKind = "Article" | "Blog" | "Patent" | "Paper" | "Talk" | "Interview";
 
 export type WritingItem = {
   title: string;
@@ -96,6 +101,7 @@ export const navItems = [
 export const about: string[] = [
   "I'm a software engineer specializing in AI infrastructure — GPU clusters and ML platforms. At Turing, I joined the MLOps team in October 2025 and moved to the infrastructure team in July 2026. Our small team builds and operates 1,000+ GPUs of Slurm-based training infrastructure across on-prem, a domestic GPU cloud, AWS, and Google Cloud for fully autonomous driving development.",
   "Before Turing, I worked across SRE at Splunk (Cisco), ML platform engineering at Preferred Networks on MATLANTIS, customer engineering at Google Cloud, and backend / SRE / security engineering at Recruit and NTT Communications.",
+  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, Europe, and Asia.",
 ];
 
 export const experience: Experience[] = [
@@ -105,15 +111,15 @@ export const experience: Experience[] = [
     orgUrl: "https://tur.ing/en/",
     period: "Oct 2025 — Present",
     location: "Tokyo",
-    teams: [
+    positions: [
       {
         name: "Infrastructure team",
         period: "Jul 2026 — Present",
         highlights: [
           "Build and operate Slurm-based GPU training clusters — 1,000+ GPUs across on-prem, a domestic GPU cloud, AWS, and Google Cloud — with a small infrastructure team supporting fully autonomous driving development.",
-          "Extend IaC and CI/CD (Terraform, Terragrunt, GitHub Actions) from the clouds to existing environments, splitting node configuration across boot images (Packer), startup scripts, and Ansible, and rolling out changes by draining nodes first to limit impact on training jobs.",
+          "Lead the extension of configuration management, IaC, and CI/CD (Ansible, Terraform, Terragrunt, GitHub Actions) from the clouds to existing environments — splitting node configuration across boot images (Packer), startup scripts, and Ansible, and rolling out changes by draining nodes first to limit impact on training jobs.",
           "Worked with AWS to isolate FSx for Lustre I/O stalls on SageMaker HyperPod and cut over to a rebuilt cluster on custom AMIs; completed a blue-green migration of the Google Cloud cluster's Managed Lustre to a larger instance.",
-          "Make room for improvement work with observability as code (Datadog), runbooks built from incident records, and AI-assisted first-pass investigation — while operators still assess impact on shared infrastructure and decide what to adopt.",
+          "Lead observability improvements — monitoring as code (Datadog), runbooks built from incident records, and AI-assisted first-pass investigation — with operators still assessing impact on shared infrastructure and deciding what to adopt.",
           "Share platform knowledge through user guides written for both people and AI agents, and internal infrastructure study sessions.",
         ],
       },
@@ -121,9 +127,9 @@ export const experience: Experience[] = [
         name: "MLOps team",
         period: "Oct 2025 — Jun 2026",
         highlights: [
-          "Built and operated cloud GPU clusters for autonomous-driving model training: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
+          "Carried out the initial build of both cloud GPU clusters for autonomous-driving model training, then operated them: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
           "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage.",
-          "Built the initial prototype for streaming video training data directly from S3 — parallel-fetch benchmarks and the initial pipeline design — before moving to the infrastructure team; other MLOps engineers completed the system and published it on the Turing Tech Blog.",
+          "Proposed and built the initial prototype for streaming video training data directly from S3 — parallel-fetch benchmarks and the initial pipeline design — before moving to the infrastructure team; other MLOps engineers completed the system and described it on the Turing Tech Blog.",
           "Automated detection and replacement of failed nodes on SageMaker HyperPod.",
         ],
       },
@@ -170,31 +176,68 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: "Security / Software / Site Reliability Engineer",
     org: "Recruit",
     orgUrl: "https://www.recruit.co.jp/",
     period: "Oct 2017 — May 2021",
     location: "Tokyo",
-    highlights: [
-      "Built and operated backend systems for large-scale services using Spring Boot and cloud infrastructure.",
-      "Led migration from private cloud (VMware) to AWS-based cloud-native architecture, improving scalability and operational efficiency.",
-      "Improved system reliability through monitoring, performance tuning, and operational enhancements.",
-      "Analyzed logs and developed detection systems for account takeover and fraudulent behavior using Splunk.",
-      "Led cloud adoption strategy across AWS and GCP, focusing on security architecture and enterprise-scale rollout.",
+    positions: [
+      {
+        name: "Cloud Architect",
+        period: "Oct 2019 — May 2021",
+        highlights: [
+          "Led cloud adoption strategy across AWS and GCP and advised engineering teams across the Recruit group, focusing on security architecture and enterprise-scale rollout.",
+        ],
+      },
+      {
+        name: "Software / Site Reliability Engineer",
+        period: "Oct 2018 — Mar 2021",
+        highlights: [
+          "Built and operated backend systems for two large-scale matching services using Spring Boot and cloud infrastructure.",
+          "Led migration from private cloud (VMware) to AWS-based cloud-native architecture, improving scalability and operational efficiency.",
+          "Improved system reliability through monitoring, performance tuning, and operational enhancements.",
+        ],
+      },
+      {
+        name: "Security Engineer",
+        period: "Oct 2017 — Sep 2018",
+        highlights: [
+          "Analyzed logs and developed detection systems for account takeover and fraudulent behavior using Splunk.",
+          "Led a 10-person project evaluating account-takeover countermeasures, including building the attack tooling and target application for internal testing.",
+        ],
+      },
     ],
   },
   {
-    role: "Network & Security Research Engineer",
     org: "NTT Communications (NTT DOCOMO BUSINESS)",
     orgUrl: "https://www.ntt.com/en/index.html",
     period: "Apr 2013 — Sep 2017",
     location: "Tokyo",
-    highlights: [
-      "Contributed to network security and traffic-control platforms, including work reflected in public patents and publications.",
-      "Designed and built two internal on-premises platforms from scratch: a VMware-based IaaS and a Kubernetes-based container platform — both adopted as long-running production infrastructure.",
-      "Developed DDoS protection and traffic control systems.",
-      "Researched network security technologies including BGP Flowspec.",
-      "Built distributed systems for traffic analysis and monitoring.",
+    positions: [
+      {
+        name: "Network Research Engineer",
+        period: "Jul 2015 — Sep 2017",
+        highlights: [
+          "Designed and developed a traffic control system for network services such as DDoS protection, cloud WAF, and content caching; the traffic-control method is reflected in a public patent application.",
+          "Researched and tested BGP Flowspec for mitigating cyber attacks, in collaboration with universities.",
+          "Operated and supported a DDoS protection service for multi-homed environments.",
+        ],
+      },
+      {
+        name: "Infrastructure Engineer",
+        period: "Jul 2013 — Sep 2017",
+        note: "concurrent, ~20% time",
+        highlights: [
+          "Designed and built two internal on-premises platforms from scratch: a VMware-based IaaS and a Kubernetes-based container platform — both adopted as long-running production infrastructure.",
+          "Operated email, DNS, NTP, and KVM servers.",
+        ],
+      },
+      {
+        name: "Security Research Engineer",
+        period: "Apr 2013 — Jun 2015",
+        highlights: [
+          "Designed and developed a system for collecting and analyzing cyber-attack traffic.",
+        ],
+      },
     ],
   },
 ];
@@ -383,6 +426,27 @@ export const oss: OSSContribution[] = [
 export const writing: WritingItem[] = [
   {
     title:
+      "1,000GPU超・4環境の運用をどうスケールさせるか ─ IaC・構成管理の横展開とAI活用",
+    url: "https://www.youtube.com/watch?v=4cYvJT7Dpk4",
+    outlet: "Turing Tech Talk #48 (YouTube)",
+    date: "2026-12",
+    kind: "Talk",
+    lang: "ja",
+    links: [
+      { label: "transcript", url: "https://turipo.tur.ing/techtalk48/" },
+    ],
+  },
+  {
+    title:
+      "この規模を、このスピードで、学習を加速する基盤へ。——チューリングのインフラをつくる二人",
+    url: "https://turipo.tur.ing/infrastructure-interview-202610/",
+    outlet: "Turipo (Turing official media)",
+    date: "2026-10",
+    kind: "Interview",
+    lang: "ja",
+  },
+  {
+    title:
       "Slurm運用に慣れた私たちが、AWSのマネージドSlurm運用でつまずいた6つのこと",
     url: "https://zenn.dev/turing_motors/articles/hyperpod-again-part2-hyperpod-slurm",
     outlet: "Zenn (Turing Tech Blog)",
@@ -519,7 +583,8 @@ export const writing: WritingItem[] = [
 
 export const certifications: Certification[] = [
   { name: "TOEIC IP 865 / 990", note: "Issued Oct 2024" },
-  { name: "Splunk Core Certified Consultant", note: "expires Feb 2028" },
+  { name: "Splunk Core Certified Consultant", note: "expires May 2028" },
+  { name: "Splunk Cloud Certified Admin", note: "expires Feb 2028" },
   { name: "Splunk Enterprise Certified Architect", note: "expires Aug 2027" },
   { name: "Information Security Specialist (IPA Japan)", note: "Issued Oct 2014" },
   { name: "Google Cloud Certified Professional Cloud Developer", note: "expired Nov 2023" },
