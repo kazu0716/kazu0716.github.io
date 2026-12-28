@@ -90,8 +90,8 @@ export const profile = {
 /** Side-work availability shown in Contact. */
 export const advisory = {
   title: "Open to technical advisory work",
-  en: "I'm open to part-time technical advisory and consulting work in SRE and observability, multi-cloud platform design, and GPU/ML infrastructure. I can commit up to 15 hours per month in total. Each engagement requires prior approval from my employer based on the scope of work.",
-  ja: "副業として、技術顧問や技術コンサルティングのご相談を受け付けています。専門分野は SRE・オブザーバビリティ、マルチクラウド基盤の設計、GPU・ML 基盤などです。稼働時間は月合計15時間以内で、案件ごとに業務内容に応じた勤務先の事前承認が必要です。",
+  en: "I'm open to part-time technical advisory and consulting work in SRE and observability, multi-cloud platform design, and GPU/ML infrastructure. I can commit up to 10 hours per month per engagement, and 15 hours per month across all engagements. Each engagement requires prior approval from my employer based on the scope of work.",
+  ja: "副業として、技術顧問や技術コンサルティングのご相談を受け付けています。専門分野は SRE・オブザーバビリティ、マルチクラウド基盤の設計、GPU・ML 基盤などです。稼働時間は1案件あたり月10時間以内、全案件の合計で月15時間以内です。お受けする際は、案件ごとに業務内容に応じた勤務先の事前承認が必要です。",
 } as const;
 
 export const navItems = [
