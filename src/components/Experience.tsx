@@ -85,11 +85,6 @@ export default function Experience() {
               <h3 className="font-mono text-[1.05rem] text-aqua">
                 <OrgName org={job.org} url={job.orgUrl} />
               </h3>
-              {job.role && (
-                <p className="mt-1 font-semibold text-cream">
-                  {job.role}
-                </p>
-              )}
               <ol className="mt-3.5 flex flex-col gap-5 border-l border-ink-3 pl-5">
                 {job.positions.map((position) => (
                   <li key={position.name} className="relative">

@@ -3,7 +3,7 @@ export type SkillGroup = {
   items: string[];
 };
 
-/** One stint within an org: a team under the same role, or a separate role. */
+/** One stint within an org; name is the full title, with the focus area if needed. */
 export type Position = {
   name: string;
   period: string;
@@ -18,8 +18,6 @@ export type Experience = {
   orgUrl?: string;
   period: string;
   location: string;
-  /** Set only when one title covers every position (e.g. team moves). */
-  role?: string;
   positions: Position[];
 };
 
@@ -62,7 +60,7 @@ export const profile = {
   subtitle: "AI Infrastructure",
   tags: ["Turing, Inc.", "Tokyo Area, Japan", "13+ years"],
   lead:
-    "I turn complex technical challenges into scalable, business-aligned platforms. Full-stack, SRE/DRE, DevOps, and ML platform engineering across multi-cloud (AWS, GCP, Azure) and on-prem — from design to large-scale production.",
+    "I build and operate GPU clusters and ML platforms on AWS, Google Cloud, and on-premises infrastructure. My background spans site reliability engineering, full-stack development, enterprise cloud architecture, and network security.",
   links: {
     linkedin: {
       label: "LinkedIn",
@@ -93,10 +91,10 @@ export const advisory = {
 export const navItems = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#writing", label: "Writing & Talks" },
+  { href: "#open-source", label: "Open Source" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Side Projects" },
-  { href: "#open-source", label: "Open Source" },
-  { href: "#writing", label: "Writing & Talks" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ] as const;
@@ -109,14 +107,13 @@ export const about: string[] = [
 
 export const experience: Experience[] = [
   {
-    role: "Staff Software Engineer",
     org: "Turing, Inc.",
     orgUrl: "https://tur.ing/en/",
     period: "Oct 2025 — Present",
     location: "Tokyo",
     positions: [
       {
-        name: "Infrastructure team",
+        name: "Staff Software Engineer (Platform Engineering)",
         period: "Jul 2026 — Present",
         highlights: [
           "Build and operate Slurm-based GPU training clusters — 1,000+ GPUs across on-prem, a domestic GPU cloud, AWS, and Google Cloud — with a small infrastructure team supporting fully autonomous driving development.",
@@ -127,12 +124,13 @@ export const experience: Experience[] = [
         ],
       },
       {
-        name: "MLOps team",
+        name: "Staff Software Engineer (MLOps)",
         period: "Oct 2025 — Jun 2026",
         highlights: [
           "Carried out the initial build of both cloud GPU clusters for autonomous-driving model training, then operated them: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
-          "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage.",
+          "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage; worked with training datasets in Amazon S3 and Databricks.",
           "Proposed and built the initial prototype for streaming video training data directly from S3 — parallel-fetch benchmarks and the initial pipeline design — before moving to the infrastructure team; other MLOps engineers completed the system and described it on the Turing Tech Blog.",
+          "Set up monitoring for the cloud clusters with New Relic and Datadog, using logs and metrics to diagnose failures and reduce unnecessary VM recreation.",
           "Automated detection and replacement of failed nodes on SageMaker HyperPod.",
         ],
       },
@@ -169,7 +167,7 @@ export const experience: Experience[] = [
         highlights: [
           "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
           "Led multi-GPU, multi-cloud workloads on Kubernetes multi-cluster.",
-          "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel.",
+          "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel, and contributed to the Loki-based logging platform.",
           "Delivered backend systems and data pipelines supporting product and business use cases.",
         ],
       },
@@ -189,6 +187,7 @@ export const experience: Experience[] = [
           "Resolved 200+ technical issues across customer engagements.",
           "Managed the technical side of go-to-market strategy, identifying customers' key objections and resolving technical blockers.",
           "Designed, prototyped, and demonstrated Google Cloud integrations for application and ML workloads in customer and partner environments.",
+          "Proposed solutions using Redis, Dataflow, and TensorFlow for customer workloads.",
           "Built public demos, including game-server orchestration with Agones and Open Match and a Cloud Spanner load-testing app.",
         ],
       },
@@ -213,8 +212,9 @@ export const experience: Experience[] = [
         period: "Mar 2019 — Mar 2021",
         highlights: [
           "Started and led the SRE team for two matchmaking services, Zexy Enmusubi and Zexy Koimusubi.",
-          "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency.",
+          "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency; the data migration involved Aurora and Redis.",
           "Established monitoring and alert response practices across the services, and tuned application performance.",
+          "Served as the team's Scrum Master and analyzed its ways of working.",
         ],
       },
       {
@@ -224,6 +224,7 @@ export const experience: Experience[] = [
           "Developed new features for Zexy Enmusubi and Zexy Koimusubi, with Spring Boot on the backend and React on the frontend.",
           "Migrated full-text search from the database to Elasticsearch.",
           "Built bot detection that identifies unauthorized user access, based on log analysis in Splunk.",
+          "Built a system from scratch with Flask, and worked with Aurora and Redis.",
         ],
       },
       {
@@ -248,7 +249,8 @@ export const experience: Experience[] = [
         highlights: [
           "Led the design and development of a traffic control system for DDoS protection, cloud WAF, and content caching; the method is described in a published patent application.",
           "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications.",
-          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers.",
+          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers, analyzing DDoS attacks with NetFlow / sFlow.",
+          "Built systems from scratch with Flask, developed a system for operating network protocols with Django, and set up IPsec connections.",
         ],
       },
       {
@@ -265,19 +267,27 @@ export const experience: Experience[] = [
         period: "Apr 2013 — Jun 2015",
         highlights: [
           "Designed, developed, and operated a system for collecting and analyzing cyber-attack traffic, and reported the analysis results internally.",
+          "Collected honeypot logs with Fluentd and made them available for analysis in Elasticsearch and Kibana.",
         ],
       },
     ],
   },
 ];
 
+/** Core skills, always visible. */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages",
-    items: ["Python", "Go", "Java", "TypeScript", "JavaScript", "SQL", "PHP"],
+    title: "GPU & ML Infrastructure",
+    items: [
+      "Slurm",
+      "SageMaker HyperPod",
+      "Cluster Toolkit",
+      "Lustre",
+      "Vertex AI",
+    ],
   },
   {
-    title: "Cloud & Infra",
+    title: "Cloud & IaC",
     items: [
       "AWS",
       "GCP",
@@ -292,40 +302,35 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Platform",
+    title: "Observability & Reliability",
     items: [
-      "REST",
-      "gRPC",
-      "FastAPI",
-      "Spring Boot",
-      "NestJS",
-      "Gin",
-      "Flask",
-      "Django",
+      "Datadog",
+      "Splunk",
+      "Prometheus",
+      "Grafana",
+      "Incident Response",
     ],
   },
   {
-    title: "Data",
+    title: "Languages",
     items: [
+      "Python",
+      "Go",
+      "Java",
+      "TypeScript",
+      "SQL",
+    ],
+  },
+  {
+    title: "Backend & Data",
+    items: [
+      "Spring Boot",
+      "FastAPI",
+      "gRPC",
+      "PostgreSQL",
+      "Elasticsearch",
       "BigQuery",
       "Cloud Spanner",
-      "PostgreSQL",
-      "Aurora",
-      "Redis",
-      "Elasticsearch",
-    ],
-  },
-  {
-    title: "ML",
-    items: [
-      "Slurm",
-      "SageMaker HyperPod",
-      "Cluster Toolkit",
-      "Lustre",
-      "Vertex AI",
-      "Databricks",
-      "TensorFlow",
-      "Dataflow",
     ],
   },
   {
@@ -335,34 +340,30 @@ export const skillGroups: SkillGroup[] = [
       "BGP Flowspec",
       "OSPF",
       "IPv6",
-      "IPSec",
-      "NetFlow / sFlow",
     ],
   },
-  {
-    title: "Observability",
-    items: [
-      "Splunk",
-      "Datadog",
-      "New Relic",
-      "Prometheus",
-      "Grafana",
-      "Loki",
-      "Fluentd",
-    ],
-  },
-  {
-    title: "Practices",
-    items: [
-      "SRE",
-      "Platform Engineering",
-      "DevOps",
-      "Incident Response",
-      "AI-assisted Operations",
-      "Agile",
-      "Stakeholder Collaboration",
-    ],
-  },
+];
+
+/** Hands-on experience outside the core set; folded in Skills. */
+export const moreSkills: string[] = [
+  "JavaScript",
+  "PHP",
+  "REST",
+  "NestJS",
+  "Gin",
+  "Flask",
+  "Django",
+  "Aurora",
+  "Redis",
+  "Databricks",
+  "Dataflow",
+  "TensorFlow",
+  "New Relic",
+  "Loki",
+  "Fluentd",
+  "IPsec",
+  "NetFlow / sFlow",
+  "Agile / Scrum",
 ];
 
 export const projects: Project[] = [
@@ -371,8 +372,8 @@ export const projects: Project[] = [
     role: "Technical Advisor",
     period: "2023 — Present",
     description:
-      "Advising startups on architecture and engineering strategy. Designed and built an e-commerce platform using NestJS, AWS, and PostgreSQL.",
-    tags: ["NestJS", "AWS", "PostgreSQL", "Architecture"],
+      "Designed and built an e-commerce platform using NestJS, AWS, and PostgreSQL, and advised on architecture and engineering strategy. Now in occasional contact as an advisor.",
+    tags: ["NestJS", "PHP", "AWS", "PostgreSQL", "Architecture"],
   },
   {
     name: "Backend Services — Real Estate Tech",
@@ -425,7 +426,7 @@ export const education = {
   thesis: {
     title:
       "Researched method of Automatic Composition using Interactive Genetic Algorithm",
-    note: "Bachelor's thesis — implemented the algorithm and the full system from scratch.",
+    note: "Bachelor's thesis — implemented the algorithm and the full system from scratch with PHP, JavaScript, MySQL, and CentOS.",
   },
 };
 
