@@ -115,7 +115,7 @@ export const navItems = [
 export const about: string[] = [
   "I'm a software engineer specializing in AI infrastructure — GPU clusters and ML platforms. At Turing, I joined the MLOps team in October 2025 and moved to the infrastructure team in July 2026. Our small team builds and operates 1,000+ GPUs of Slurm-based training infrastructure across on-prem, a domestic GPU cloud, AWS, and Google Cloud for fully autonomous driving development.",
   "Before Turing, I worked across SRE at Splunk (Cisco), ML platform engineering at Preferred Networks on MATLANTIS, customer engineering at Google Cloud, and backend / SRE / security engineering at Recruit and NTT Communications.",
-  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, Europe, Asia, and Australia.",
+  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, the UK, China (Hong Kong), and Australia.",
 ];
 
 export const experience: Experience[] = [
@@ -256,7 +256,7 @@ export const experience: Experience[] = [
         name: "Security Engineer",
         period: "Oct 2017 — Sep 2018",
         highlights: [
-          "Led a 10-person project evaluating account-takeover countermeasures, including building the attack tooling (Python, Selenium) and target application for internal testing.",
+          "Led a 10-person penetration-testing project that evaluated account-takeover countermeasures, including building the attack tooling (Python, Selenium) and the target application for internal testing.",
           "Analyzed access, application, and authentication logs in Splunk to detect credential stuffing and fraudulent activity that the web application firewall missed, using heuristics, statistics, and classical machine learning.",
         ],
       },
