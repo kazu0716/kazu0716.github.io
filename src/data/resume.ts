@@ -207,6 +207,7 @@ export const experience: Experience[] = [
       {
         name: "Cloud Architect",
         period: "Oct 2019 — May 2021",
+        note: "full-time from Mar 2021",
         highlights: [
           "Led cloud adoption strategy across AWS and GCP, focusing on security architecture and enterprise-scale rollout.",
           "Advised engineers across the Recruit group on cloud-native architecture.",
@@ -261,7 +262,7 @@ export const experience: Experience[] = [
     positions: [
       {
         name: "Network Research Engineer",
-        period: "Jul 2015 — Sep 2017",
+        period: "Aug 2015 — Sep 2017",
         highlights: [
           {
             text: "Led a sub-team working with engineers in Myanmar to design and develop a traffic control system for DDoS protection, cloud WAF, and content caching. Co-invented the patented method.",
@@ -279,7 +280,7 @@ export const experience: Experience[] = [
       },
       {
         name: "Infrastructure Engineer",
-        period: "Jul 2013 — Sep 2017",
+        period: "Aug 2013 — Sep 2017",
         note: "concurrent, ~20% time",
         highlights: [
           "Designed and built two on-premises platforms from scratch: a VMware-based IaaS and, as team leader, a Kubernetes-based container platform. Both were long-running production environments for the research engineering department, used for research and for evaluations by other departments.",
@@ -293,7 +294,7 @@ export const experience: Experience[] = [
       },
       {
         name: "Security Research Engineer",
-        period: "Apr 2013 — Jun 2015",
+        period: "Aug 2013 — Jul 2015",
         highlights: [
           "Designed, developed, and operated a system for collecting and analyzing cyber-attack traffic, and reported the analysis results internally.",
           "Managed team members at overseas branches building systems to collect cyber-attack traffic worldwide.",
