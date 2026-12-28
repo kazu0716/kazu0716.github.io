@@ -1,7 +1,8 @@
 import Section from "./Section";
 import { experience } from "../data/resume";
+import type { Highlight } from "../data/resume";
 
-function Highlights({ items }: { items: string[] }) {
+function Highlights({ items }: { items: Highlight[] }) {
   return (
     <ul className="flex flex-col gap-1.5 text-cream-2">
       {items.map((point, i) => (
@@ -12,7 +13,26 @@ function Highlights({ items }: { items: string[] }) {
           >
             ▸
           </span>
-          {point}
+          {typeof point === "string" ? (
+            point
+          ) : (
+            <>
+              {point.text}
+              {point.links.map((link) => (
+                <span key={link.url}>
+                  {" "}
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap border-b border-dotted border-aqua/40 font-mono text-[0.8rem] text-aqua transition-colors hover:border-blue hover:text-blue"
+                  >
+                    {link.label} ↗
+                  </a>
+                </span>
+              ))}
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -24,7 +44,7 @@ const VISIBLE = 2;
 
 /** Leads with the main points and folds the rest into a native <details>, so
  *  everything stays in the static HTML and works without JavaScript. */
-function FoldedHighlights({ items, label }: { items: string[]; label: string }) {
+function FoldedHighlights({ items, label }: { items: Highlight[]; label: string }) {
   const rest = items.slice(VISIBLE);
   // Folding a single point would hide it without saving space.
   if (rest.length <= 1) return <Highlights items={items} />;
