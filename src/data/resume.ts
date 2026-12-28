@@ -55,6 +55,8 @@ export type WritingItem = {
   date: string;
   kind: WritingKind;
   lang?: "ja";
+  /** My role, for items I did not write or present myself. */
+  note?: string;
   /** Secondary links shown next to the outlet (e.g. the event's session page). */
   links?: { label: string; url: string }[];
 };
@@ -69,7 +71,7 @@ export const profile = {
   links: {
     linkedin: {
       label: "LinkedIn",
-      handle: "/in/kazuki-odo",
+      handle: "/in/kazuki-odo-a6a204127",
       url: "https://www.linkedin.com/in/kazuki-odo-a6a204127/",
     },
     github: {
@@ -122,7 +124,7 @@ export const experience: Experience[] = [
         period: "Jul 2026 — Present",
         highlights: [
           "Build and operate Slurm-based GPU training clusters — 1,000+ GPUs across on-prem, a domestic GPU cloud, AWS, and Google Cloud — with a small infrastructure team supporting fully autonomous driving development.",
-          "Lead the extension of configuration management, IaC, and CI/CD (Ansible, Terraform, Terragrunt, GitHub Actions) from the clouds to existing environments — splitting node configuration across boot images (Packer), startup scripts, and Ansible, and rolling out changes by draining nodes first to limit impact on training jobs.",
+          "Lead the extension of configuration management, IaC, and CI/CD (Ansible, Terraform, Terragrunt, GitHub Actions) from AWS and Google Cloud to the existing on-premises and domestic GPU cloud environments — splitting node configuration across boot images (Packer), startup scripts, and Ansible, and rolling out changes by draining nodes first to limit impact on training jobs.",
           "Worked with AWS to isolate FSx for Lustre I/O stalls on SageMaker HyperPod and cut over to a rebuilt cluster on custom AMIs; completed a blue-green migration of the Google Cloud cluster's Managed Lustre to a larger instance.",
           "Lead observability improvements — monitoring as code (Datadog), runbooks built from incident records, and AI-assisted first-pass investigation — with operators still assessing impact on shared infrastructure and deciding what to adopt.",
           "Share platform knowledge through user guides written for both people and AI agents, and internal infrastructure study sessions.",
@@ -133,10 +135,10 @@ export const experience: Experience[] = [
         period: "Oct 2025 — Jun 2026",
         highlights: [
           "Carried out the initial build of both cloud GPU clusters for autonomous-driving model training, then operated them: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
-          "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage; worked with training datasets in Amazon S3 and Databricks.",
+          "Designed and developed a dataset-management system for large-scale training, including automated downloads to cluster storage; worked with training data in Amazon S3 and Databricks.",
           "Proposed and built the initial prototype for streaming video training data directly from S3 — parallel-fetch benchmarks and the initial pipeline design — before moving to the infrastructure team; other MLOps engineers completed the system and described it on the Turing Tech Blog.",
           "Set up monitoring for the cloud clusters with New Relic and Datadog, using logs and metrics to diagnose failures and reduce unnecessary VM recreation.",
-          "Automated detection and replacement of failed nodes on SageMaker HyperPod.",
+          "Configured and operated SageMaker HyperPod's automatic node recovery, handling cases that required manual replacement.",
         ],
       },
     ],
@@ -153,7 +155,7 @@ export const experience: Experience[] = [
         highlights: [
           "Worked from Tokyo as the first Japan-based SRE on the Sydney-based APAC team. Later also joined the US-based Fulfillment Engineering team as its first engineer in APAC, and served on both teams concurrently until I left.",
           "Maintained and improved Splunk Cloud infrastructure across AWS, GCP, and Azure. Automated upgrades and delivery, and built health checks on Argo Workflows with internal CLI tools in Python and Go.",
-          "Designed the Professional Services delivery menu for provisioning ISMAP-compliant Splunk Cloud instances (Japanese government cloud security program).",
+          "Designed a Professional Services offering for provisioning ISMAP-compliant Splunk Cloud instances (Japanese government cloud security program).",
           "Supported the operation of customer environments with account managers, solution engineers, Professional Services, and Technical Support.",
           "Contributed to incident response and operational excellence across APAC.",
         ],
@@ -171,7 +173,7 @@ export const experience: Experience[] = [
         period: "Apr 2023 — May 2024",
         highlights: [
           "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
-          "Led multi-GPU, multi-cloud workloads on Kubernetes multi-cluster.",
+          "Led the development of multi-GPU inference workloads across multiple Kubernetes clusters and cloud providers.",
           "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel, and contributed to the Loki-based logging platform.",
           "Delivered backend systems and data pipelines supporting product and business use cases.",
         ],
@@ -193,7 +195,7 @@ export const experience: Experience[] = [
           "Managed the technical side of go-to-market strategy, identifying customers' key objections and resolving technical blockers.",
           "Designed, prototyped, and demonstrated Google Cloud integrations for application and ML workloads in customer and partner environments.",
           "Proposed solutions using Redis, Dataflow, and TensorFlow for customer workloads.",
-          "Built public demos, including game-server orchestration with Agones and Open Match and a Cloud Spanner load-testing app.",
+          "Built a Cloud Spanner load-testing demo, and automated integration testing with GitHub Actions for an Agones and Open Match game-server orchestration demo.",
         ],
       },
     ],
@@ -408,7 +410,7 @@ export const moreSkills: string[] = [
 
 export const projects: Project[] = [
   {
-    name: "Technical Advisor — E-commerce Platform for trading card game",
+    name: "Technical Advisor — E-commerce Platform for Trading Card Games",
     role: "Technical Advisor",
     period: "2023 — Present",
     description:
@@ -417,7 +419,7 @@ export const projects: Project[] = [
   },
   {
     name: "Backend Services — Real Estate Tech",
-    role: "FullStack Engineer",
+    role: "Full-Stack Engineer",
     period: "Aug 2020 — Oct 2021",
     description:
       "Built backend services for a new product at a real estate tech company. Go (Gin) and Python (FastAPI) on GCP — GKE, Cloud Run, Cloud SQL, Cloud Functions.",
@@ -435,7 +437,7 @@ export const projects: Project[] = [
   },
   {
     name: "Healthcare Prototype Platform",
-    role: "FullStack Engineer",
+    role: "Full-Stack Engineer",
     period: "2020",
     description:
       "Designed and built an early-stage prototype for a healthcare-related workflow, including mobile and backend components.",
@@ -465,7 +467,7 @@ export const education = {
   period: "Apr 2009 — Mar 2013",
   thesis: {
     title:
-      "Researched method of Automatic Composition using Interactive Genetic Algorithm",
+      "Researched automated music composition using an interactive genetic algorithm",
     note: "Bachelor's thesis — implemented the algorithm and the full system from scratch with PHP, JavaScript, MySQL, and CentOS.",
   },
 };
@@ -482,13 +484,13 @@ export const oss: OSSContribution[] = [
     name: "cloudspannerecosystem/spanner-stress-test-demo",
     url: "https://github.com/cloudspannerecosystem/spanner-stress-test-demo",
     description: "Stress-testing demo for Cloud Spanner workloads.",
-    tags: ["Go", "Cloud Spanner", "Load testing"],
+    tags: ["Python", "Locust", "Cloud Spanner", "Load testing"],
   },
   {
     name: "googleforgames/space-agon",
     url: "https://github.com/googleforgames/space-agon",
     description:
-      "Integration demo for Agones and Open Match — multiplayer game-server orchestration on Kubernetes.",
+      "Integration demo for Agones and Open Match — multiplayer game-server orchestration on Kubernetes. Automated its integration testing with GitHub Actions.",
     tags: ["Go", "Kubernetes", "Agones", "Open Match"],
   },
 ];
@@ -518,7 +520,7 @@ export const writing: WritingItem[] = [
   {
     title:
       "Google Cloud Managed Lustre: how Turing feeds training data to its autonomous driving models",
-    url: "https://cloud.google.com/products/managed-lustre",
+    url: "https://cloud.google.com/products/managed-lustre#business-case",
     outlet: "Google Cloud product page — customer quote",
     date: "2026-10",
     kind: "Quote",
@@ -578,7 +580,8 @@ export const writing: WritingItem[] = [
     title:
       "DMM.com：これからのビジネスを担う動画配信サービスの提供と、データ分析基盤のモダナイズを Google Cloud で実施",
     url: "https://cloud.google.com/blog/ja/topics/customers/dmmcom-modernising-the-data-analytics-infrastructure-with-google-cloud",
-    outlet: "Google Cloud Blog — Customer Story",
+    outlet: "Google Cloud Blog — customer story",
+    note: "As a Google Cloud Customer Engineer, I supported DMM.com from the earliest stage of the sales process through product launch.",
     date: "2023-04",
     kind: "Article",
     lang: "ja",

@@ -77,6 +77,9 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
               </span>
             ))}
           </span>
+          {item.note && (
+            <span className="text-[0.9rem] text-cream-2">{item.note}</span>
+          )}
         </div>
       </div>
     </li>

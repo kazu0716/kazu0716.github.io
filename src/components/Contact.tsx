@@ -11,8 +11,8 @@ export default function Contact() {
   return (
     <Section id="contact" title="Contact" className="pb-20">
       <p className="mb-2 max-w-[60ch] text-cream-2">
-        Open to conversations about ML platforms, Infrastructure, SRE and
-        Software development.
+        Open to conversations about ML platforms, infrastructure, SRE, and
+        software development.
       </p>
       <p className="mb-5 max-w-[60ch] font-mono text-[0.85rem] text-cream-4">
         LinkedIn preferred for first contact.

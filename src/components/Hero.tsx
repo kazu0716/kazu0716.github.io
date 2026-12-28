@@ -37,9 +37,9 @@ export default function Hero() {
         </li>
         <li className="relative pl-[18px]">
           <span className="absolute left-0 top-0 text-orange">▸</span>
-          Engineered multi-GPU, multi-cloud inference workloads on Kubernetes
-          multi-cluster at Preferred Networks in three months — dynamic
-          instance selection optimized cost and throughput.
+          Developed multi-GPU inference workloads across multiple Kubernetes
+          clusters and cloud providers at Preferred Networks in three months —
+          dynamic instance selection optimized cost and throughput.
         </li>
         <li className="relative pl-[18px]">
           <span className="absolute left-0 top-0 text-orange">▸</span>
