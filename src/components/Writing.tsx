@@ -38,9 +38,9 @@ function WritingRow({ item, first }: { item: WritingItem; first: boolean }) {
             {item.lang === "ja" && (
               <span
                 className="shrink-0 rounded-md border border-cream-4/40 bg-cream-4/10 px-1.5 py-px font-mono text-[0.7rem] uppercase tracking-wider text-cream-3"
-                title="Available in Japanese only"
+                title="Originally published in Japanese"
               >
-                JA only
+                JA
               </span>
             )}
             <a
