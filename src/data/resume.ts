@@ -3,7 +3,7 @@ export type SkillGroup = {
   items: string[];
 };
 
-/** One stint within an org: a team under the same role, or a separate role. */
+/** One stint within an org; name is the full title, with the focus area if needed. */
 export type Position = {
   name: string;
   period: string;
@@ -18,8 +18,6 @@ export type Experience = {
   orgUrl?: string;
   period: string;
   location: string;
-  /** Set only when one title covers every position (e.g. team moves). */
-  role?: string;
   positions: Position[];
 };
 
@@ -109,14 +107,13 @@ export const about: string[] = [
 
 export const experience: Experience[] = [
   {
-    role: "Staff Software Engineer",
     org: "Turing, Inc.",
     orgUrl: "https://tur.ing/en/",
     period: "Oct 2025 — Present",
     location: "Tokyo",
     positions: [
       {
-        name: "Infrastructure team",
+        name: "Staff Software Engineer (Platform Engineering)",
         period: "Jul 2026 — Present",
         highlights: [
           "Build and operate Slurm-based GPU training clusters — 1,000+ GPUs across on-prem, a domestic GPU cloud, AWS, and Google Cloud — with a small infrastructure team supporting fully autonomous driving development.",
@@ -127,7 +124,7 @@ export const experience: Experience[] = [
         ],
       },
       {
-        name: "MLOps team",
+        name: "Staff Software Engineer (MLOps)",
         period: "Oct 2025 — Jun 2026",
         highlights: [
           "Carried out the initial build of both cloud GPU clusters for autonomous-driving model training, then operated them: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
