@@ -347,7 +347,7 @@ export const projects: Project[] = [
     role: "Technical Advisor",
     period: "2023 — Present",
     description:
-      "Advising startups on architecture and engineering strategy. Designed and built an e-commerce platform using NestJS, AWS, and PostgreSQL.",
+      "Designed and built an e-commerce platform using NestJS, AWS, and PostgreSQL, and advised on architecture and engineering strategy. Now in occasional contact as an advisor.",
     tags: ["NestJS", "AWS", "PostgreSQL", "Architecture"],
   },
   {
