@@ -55,11 +55,17 @@ export type WritingItem = {
   date: string;
   kind: WritingKind;
   lang?: "ja";
-  /** My role, for items I did not write or present myself. */
+  /** English summary, or my role for items I did not write myself. */
   note?: string;
   /** Secondary links shown next to the outlet (e.g. the event's session page). */
   links?: { label: string; url: string }[];
 };
+
+/** Opens a Japanese page already machine-translated into English. */
+const inEnglish = (url: string) => ({
+  label: "English (Google Translate)",
+  url: `https://translate.google.com/translate?sl=ja&tl=en&hl=en&u=${encodeURIComponent(url)}`,
+});
 
 export const profile = {
   name: "Kazuki Odo",
@@ -282,6 +288,10 @@ export const experience: Experience[] = [
               {
                 label: "press release",
                 url: "https://www.ntt.com/about-us/press-releases/news/article/2015/20150604.html",
+              },
+              {
+                label: "IEICE article",
+                url: "https://app.journal.ieice.org/trial/100_3/k100_3_180/index.html",
               },
             ],
           },
@@ -533,6 +543,7 @@ export const writing: WritingItem[] = [
     date: "2026-10",
     kind: "Article",
     lang: "ja",
+    links: [inEnglish("https://zenn.dev/turing_motors/articles/hyperpod-again-part2-hyperpod-slurm")],
   },
   {
     title:
@@ -542,6 +553,8 @@ export const writing: WritingItem[] = [
     date: "2026-09",
     kind: "Article",
     lang: "ja",
+    note: "How we worked with AWS to separate three I/O problems on FSx for Lustre: failures on the EFA network path, metadata lock contention, and stalls on specific storage targets. Covers why we moved clients to TCP, the monitoring we added, and what is still unexplained.",
+    links: [inEnglish("https://zenn.dev/turing_motors/articles/hyperpod-again-part1-efa-lustre")],
   },
   {
     title:
@@ -566,6 +579,8 @@ export const writing: WritingItem[] = [
     date: "2026-07",
     kind: "Article",
     lang: "ja",
+    note: "How I built a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud in two weeks and ran it for four months: scaling Managed Lustre from 36 TB to 144 TB before moving to a new 504 TB instance, learning that recreating a VM does not guarantee a new physical GPU, and rebuilding the whole cluster.",
+    links: [inEnglish("https://zenn.dev/turing_motors/articles/fd34d82e0e56d7")],
   },
   {
     title:
@@ -575,6 +590,7 @@ export const writing: WritingItem[] = [
     date: "2026-02",
     kind: "Article",
     lang: "ja",
+    links: [inEnglish("https://zenn.dev/turing_motors/articles/588954c08dccc0")],
   },
   {
     title:
@@ -605,6 +621,7 @@ export const writing: WritingItem[] = [
     date: "2022-12",
     kind: "Article",
     lang: "ja",
+    links: [inEnglish("https://zenn.dev/google_cloud_jp/articles/e35fbe793efb5b")],
   },
   {
     title:
