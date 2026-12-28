@@ -62,7 +62,7 @@ export const profile = {
   subtitle: "AI Infrastructure",
   tags: ["Turing, Inc.", "Tokyo Area, Japan", "13+ years"],
   lead:
-    "I turn complex technical challenges into scalable, business-aligned platforms. Full-stack, SRE/DRE, DevOps, and ML platform engineering across multi-cloud (AWS, GCP, Azure) and on-prem — from design to large-scale production.",
+    "I build and operate GPU clusters and ML platforms on AWS, Google Cloud, and on-premises infrastructure. My background spans site reliability engineering, full-stack development, enterprise cloud architecture, and network security.",
   links: {
     linkedin: {
       label: "LinkedIn",
@@ -93,10 +93,10 @@ export const advisory = {
 export const navItems = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#writing", label: "Writing & Talks" },
+  { href: "#open-source", label: "Open Source" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Side Projects" },
-  { href: "#open-source", label: "Open Source" },
-  { href: "#writing", label: "Writing & Talks" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ] as const;
@@ -271,13 +271,20 @@ export const experience: Experience[] = [
   },
 ];
 
+/** Core skills only; project-specific tools live in the project tags. */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages",
-    items: ["Python", "Go", "Java", "TypeScript", "JavaScript", "SQL", "PHP"],
+    title: "GPU & ML Infrastructure",
+    items: [
+      "Slurm",
+      "SageMaker HyperPod",
+      "Cluster Toolkit",
+      "Lustre",
+      "Vertex AI",
+    ],
   },
   {
-    title: "Cloud & Infra",
+    title: "Cloud & IaC",
     items: [
       "AWS",
       "GCP",
@@ -292,40 +299,35 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "Platform",
+    title: "Observability & Reliability",
     items: [
-      "REST",
-      "gRPC",
-      "FastAPI",
-      "Spring Boot",
-      "NestJS",
-      "Gin",
-      "Flask",
-      "Django",
+      "Datadog",
+      "Splunk",
+      "Prometheus",
+      "Grafana",
+      "Incident Response",
     ],
   },
   {
-    title: "Data",
+    title: "Languages",
     items: [
+      "Python",
+      "Go",
+      "Java",
+      "TypeScript",
+      "SQL",
+    ],
+  },
+  {
+    title: "Backend & Data",
+    items: [
+      "Spring Boot",
+      "FastAPI",
+      "gRPC",
+      "PostgreSQL",
+      "Elasticsearch",
       "BigQuery",
       "Cloud Spanner",
-      "PostgreSQL",
-      "Aurora",
-      "Redis",
-      "Elasticsearch",
-    ],
-  },
-  {
-    title: "ML",
-    items: [
-      "Slurm",
-      "SageMaker HyperPod",
-      "Cluster Toolkit",
-      "Lustre",
-      "Vertex AI",
-      "Databricks",
-      "TensorFlow",
-      "Dataflow",
     ],
   },
   {
@@ -335,32 +337,6 @@ export const skillGroups: SkillGroup[] = [
       "BGP Flowspec",
       "OSPF",
       "IPv6",
-      "IPSec",
-      "NetFlow / sFlow",
-    ],
-  },
-  {
-    title: "Observability",
-    items: [
-      "Splunk",
-      "Datadog",
-      "New Relic",
-      "Prometheus",
-      "Grafana",
-      "Loki",
-      "Fluentd",
-    ],
-  },
-  {
-    title: "Practices",
-    items: [
-      "SRE",
-      "Platform Engineering",
-      "DevOps",
-      "Incident Response",
-      "AI-assisted Operations",
-      "Agile",
-      "Stakeholder Collaboration",
     ],
   },
 ];
