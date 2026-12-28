@@ -46,7 +46,7 @@ export type OSSContribution = {
   tags: string[];
 };
 
-export type WritingKind = "Article" | "Blog" | "Patent" | "Paper" | "Talk" | "Interview";
+export type WritingKind = "Article" | "Blog" | "Patent" | "Paper" | "Talk" | "Interview" | "Quote";
 
 export type WritingItem = {
   title: string;
@@ -118,7 +118,7 @@ export const experience: Experience[] = [
     location: "Tokyo",
     positions: [
       {
-        name: "Staff Software Engineer (Platform Engineering)",
+        name: "Staff Software Engineer (AI Infrastructure)",
         period: "Jul 2026 — Present",
         highlights: [
           "Build and operate Slurm-based GPU training clusters — 1,000+ GPUs across on-prem, a domestic GPU cloud, AWS, and Google Cloud — with a small infrastructure team supporting fully autonomous driving development.",
@@ -273,8 +273,16 @@ export const experience: Experience[] = [
               },
             ],
           },
-          "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications.",
-          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers, analyzing DDoS attacks with NetFlow / sFlow.",
+          "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications (Sep 2015 – Mar 2017).",
+          {
+            text: "Operated the trial of a pre-production DDoS protection service for multi-homed environments (announced in June 2015) and supported its customers, analyzing DDoS attacks with NetFlow / sFlow.",
+            links: [
+              {
+                label: "press release",
+                url: "https://www.ntt.com/about-us/press-releases/news/article/2015/20150604.html",
+              },
+            ],
+          },
           "Built systems from scratch with Flask, developed a system for operating network protocols with Django, and set up IPsec connections.",
         ],
       },
@@ -290,7 +298,7 @@ export const experience: Experience[] = [
               { label: "AS38639", url: "https://bgp.he.net/AS38639" },
             ],
           },
-          "In my first year, built and operated a VMware-based replica of NTT Com's Biz Hosting Enterprise Cloud (renamed Enterprise Cloud in 2015, also known as ECL 1.0), including racking and other physical work. Like the Kubernetes platform, it was a long-running production environment for research and evaluations.",
+          "From Oct 2013 to Apr 2015, starting in my first year, built and operated a VMware-based replica of NTT Com's Biz Hosting Enterprise Cloud (renamed Enterprise Cloud in 2015, also known as ECL 1.0), including racking and other physical work. Like the Kubernetes platform, it was a long-running production environment for research and evaluations.",
         ],
       },
       {
@@ -453,7 +461,7 @@ export const projects: Project[] = [
 export const education = {
   school: "Tokyo University of Science",
   schoolUrl: "https://www.tus.ac.jp/en/fac/riko/man.html",
-  degree: "B.E. Information Technology",
+  degree: "B.E. in Industrial and Systems Engineering",
   period: "Apr 2009 — Mar 2013",
   thesis: {
     title:
@@ -506,6 +514,14 @@ export const writing: WritingItem[] = [
     date: "2026-10",
     kind: "Interview",
     lang: "ja",
+  },
+  {
+    title:
+      "Google Cloud Managed Lustre: how Turing feeds training data to its autonomous driving models",
+    url: "https://cloud.google.com/products/managed-lustre",
+    outlet: "Google Cloud product page — customer quote",
+    date: "2026-10",
+    kind: "Quote",
   },
   {
     title:
