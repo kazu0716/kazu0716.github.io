@@ -131,8 +131,9 @@ export const experience: Experience[] = [
         period: "Oct 2025 — Jun 2026",
         highlights: [
           "Carried out the initial build of both cloud GPU clusters for autonomous-driving model training, then operated them: a SageMaker HyperPod + Slurm + FSx for Lustre cluster on AWS (AWS CDK, Terraform), and a 240-GPU (NVIDIA H200) Slurm cluster on Google Cloud stood up in two weeks (Cluster Toolkit, Terraform / Terragrunt, Packer, Ansible).",
-          "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage.",
+          "Designed and developed a dataset-management system for large-scale training data, automating dataset download and cleanup on cluster storage; worked with training datasets in Amazon S3 and Databricks.",
           "Proposed and built the initial prototype for streaming video training data directly from S3 — parallel-fetch benchmarks and the initial pipeline design — before moving to the infrastructure team; other MLOps engineers completed the system and described it on the Turing Tech Blog.",
+          "Set up monitoring for the cloud clusters with New Relic and Datadog, using logs and metrics to diagnose failures and reduce unnecessary VM recreation.",
           "Automated detection and replacement of failed nodes on SageMaker HyperPod.",
         ],
       },
@@ -428,7 +429,7 @@ export const education = {
   thesis: {
     title:
       "Researched method of Automatic Composition using Interactive Genetic Algorithm",
-    note: "Bachelor's thesis — implemented the algorithm and the full system from scratch.",
+    note: "Bachelor's thesis — implemented the algorithm and the full system from scratch with PHP, JavaScript, MySQL, and CentOS.",
   },
 };
 
