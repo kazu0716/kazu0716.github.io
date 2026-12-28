@@ -19,8 +19,8 @@ export default function Contact() {
       </p>
       <div className="mb-5 rounded-xl border border-green/35 bg-green/5 px-[18px] py-4">
         <h3 className="mb-2 font-semibold text-cream">{advisory.title}</h3>
-        <p className="max-w-[70ch] text-cream-2">{advisory.en}</p>
-        <p lang="ja" className="mt-2.5 max-w-[70ch] text-[0.92rem] text-cream-2">
+        <p className="text-cream-2">{advisory.en}</p>
+        <p lang="ja" className="mt-2.5 text-cream-2">
           {advisory.ja}
         </p>
       </div>

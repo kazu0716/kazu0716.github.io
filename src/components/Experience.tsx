@@ -6,13 +6,46 @@ function Highlights({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-1.5 text-cream-2">
       {items.map((point, i) => (
         <li key={i} className="relative pl-[18px]">
-          <span className="absolute left-0 top-0 text-[0.85em] text-orange">
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 text-[0.85em] text-orange"
+          >
             ▸
           </span>
           {point}
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Points shown before the fold. */
+const VISIBLE = 2;
+
+/** Leads with the main points and folds the rest into a native <details>, so
+ *  everything stays in the static HTML and works without JavaScript. */
+function FoldedHighlights({ items, label }: { items: string[]; label: string }) {
+  const rest = items.slice(VISIBLE);
+  // Folding a single point would hide it without saving space.
+  if (rest.length <= 1) return <Highlights items={items} />;
+  return (
+    <>
+      <Highlights items={items.slice(0, VISIBLE)} />
+      <details className="group mt-2">
+        <summary className="w-fit cursor-pointer list-none rounded font-mono text-[0.8rem] text-cream-2 transition-colors hover:text-blue [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="text-orange">
+            <span className="group-open:hidden">+ </span>
+            <span className="hidden group-open:inline">− </span>
+          </span>
+          <span className="group-open:hidden">{rest.length} more highlights</span>
+          <span className="hidden group-open:inline">Show less</span>
+          <span className="sr-only"> — {label}</span>
+        </summary>
+        <div className="mt-2">
+          <Highlights items={rest} />
+        </div>
+      </details>
+    </>
   );
 }
 
@@ -49,43 +82,41 @@ export default function Experience() {
             </div>
 
             <div>
-              <h3 className="text-[1.05rem] font-semibold text-cream">
-                {job.role ?? <OrgName org={job.org} url={job.orgUrl} />}
+              <h3 className="font-mono text-[1.05rem] text-aqua">
+                <OrgName org={job.org} url={job.orgUrl} />
               </h3>
               {job.role && (
-                <p className="mt-0.5 mb-2.5 font-mono text-[0.85rem] text-aqua">
-                  <OrgName org={job.org} url={job.orgUrl} />
+                <p className="mt-1 font-semibold text-cream">
+                  {job.role}
                 </p>
               )}
-              {job.positions ? (
-                // Several positions in the same org: one timeline, newest first.
-                <ol className="mt-3.5 flex flex-col gap-5 border-l border-ink-3 pl-5">
-                  {job.positions.map((position) => (
-                    <li key={position.name} className="relative">
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -left-[25px] top-[0.55em] h-2 w-2 rounded-full ring-4 ring-ink ${position.period.endsWith("Present") ? "bg-blue" : "bg-ink-4"}`}
-                      />
-                      <div className="mb-2 flex flex-wrap items-baseline gap-x-2.5">
-                        <h4 className="font-semibold text-cream-1">
-                          {position.name}
-                        </h4>
-                        <span className="font-mono text-[0.78rem] text-yellow">
-                          {position.period}
+              <ol className="mt-3.5 flex flex-col gap-5 border-l border-ink-3 pl-5">
+                {job.positions.map((position) => (
+                  <li key={position.name} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[25px] top-[0.55em] h-2 w-2 rounded-full ring-4 ring-ink ${position.period.endsWith("Present") ? "bg-blue" : "bg-ink-4"}`}
+                    />
+                    <div className="mb-2 flex flex-wrap items-baseline gap-x-2.5">
+                      <h4 className="font-semibold text-cream-1">
+                        {position.name}
+                      </h4>
+                      <span className="font-mono text-[0.78rem] text-yellow">
+                        {position.period}
+                      </span>
+                      {position.note && (
+                        <span className="font-mono text-[0.75rem] text-cream-2">
+                          ({position.note})
                         </span>
-                        {position.note && (
-                          <span className="font-mono text-[0.75rem] text-cream-2">
-                            ({position.note})
-                          </span>
-                        )}
-                      </div>
-                      <Highlights items={position.highlights} />
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <Highlights items={job.highlights} />
-              )}
+                      )}
+                    </div>
+                    <FoldedHighlights
+                      items={position.highlights}
+                      label={`${job.org}, ${position.name}`}
+                    />
+                  </li>
+                ))}
+              </ol>
             </div>
           </li>
         ))}

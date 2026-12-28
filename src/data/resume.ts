@@ -12,21 +12,16 @@ export type Position = {
   highlights: string[];
 };
 
-type ExperienceBase = {
+/** One org, rendered as a timeline of positions (newest first). */
+export type Experience = {
   org: string;
   orgUrl?: string;
   period: string;
   location: string;
+  /** Set only when one title covers every position (e.g. team moves). */
+  role?: string;
+  positions: Position[];
 };
-
-/** Either a single role with highlights, or several positions in one org
- *  (newest first) rendered as a timeline. With positions, set `role` only
- *  when it stayed the same throughout; otherwise the org is the heading. */
-export type Experience = ExperienceBase &
-  (
-    | { role: string; highlights: string[]; positions?: never }
-    | { role?: string; positions: Position[]; highlights?: never }
-  );
 
 export type Project = {
   name: string;
@@ -90,8 +85,9 @@ export const profile = {
 /** Side-work availability shown in Contact. */
 export const advisory = {
   title: "Open to technical advisory work",
-  en: "I'm open to part-time technical advisory and consulting work in SRE and observability, multi-cloud platform design, and GPU/ML infrastructure. I can commit up to 10 hours per month per engagement, and 15 hours per month across all engagements. Each engagement requires prior approval from my employer based on the scope of work.",
-  ja: "副業として、技術顧問や技術コンサルティングのご相談を受け付けています。専門分野は SRE・オブザーバビリティ、マルチクラウド基盤の設計、GPU・ML 基盤などです。稼働時間は1案件あたり月10時間以内、全案件の合計で月15時間以内です。お受けする際は、案件ごとに業務内容に応じた勤務先の事前承認が必要です。",
+  // Keep the two languages sentence-for-sentence equivalent.
+  en: "I'm open to technical advisory and consulting work on the side. My focus areas are SRE and observability, multi-cloud platform design, and GPU/ML infrastructure. I can commit up to 10 hours per month per engagement, and 15 hours per month across all engagements. Each engagement requires prior approval from my employer based on the scope of work.",
+  ja: "副業として、技術顧問や技術コンサルティングのご相談を受け付けています。専門分野は SRE・オブザーバビリティ、マルチクラウド基盤の設計、GPU・ML 基盤です。稼働時間は1案件あたり月10時間以内、全案件の合計で月15時間以内です。お受けする際は、案件ごとに業務内容に応じた勤務先の事前承認が必要です。",
 } as const;
 
 export const navItems = [
@@ -143,43 +139,59 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: "Senior Site Reliability Engineer",
     org: "Splunk (Cisco)",
     orgUrl: "https://www.splunk.com/",
     period: "Jun 2024 — Sep 2025",
     location: "Tokyo",
-    highlights: [
-      "Maintained and improved Splunk Cloud infrastructure across AWS, GCP, and Azure.",
-      "Designed the Professional Services delivery menu for provisioning ISMAP-compliant Splunk Cloud instances (Japanese government cloud security program).",
-      "Automated operational workflows and improved system reliability while concurrently serving on the Fulfillment Engineering team.",
-      "Supported customer environments and collaborated with account teams, solution engineers, Professional Services, and Technical Support.",
-      "Contributed to incident response and operational excellence across APAC.",
+    positions: [
+      {
+        name: "Senior Site Reliability Engineer",
+        period: "Jun 2024 — Sep 2025",
+        highlights: [
+          "Maintained and improved Splunk Cloud infrastructure across AWS, GCP, and Azure.",
+          "Designed the Professional Services delivery menu for provisioning ISMAP-compliant Splunk Cloud instances (Japanese government cloud security program).",
+          "Automated operational workflows and improved system reliability while concurrently serving on the Fulfillment Engineering team.",
+          "Supported the operation of customer environments with account managers, solution engineers, Professional Services, and Technical Support.",
+          "Contributed to incident response and operational excellence across APAC.",
+        ],
+      },
     ],
   },
   {
-    role: "Senior Software Engineer",
     org: "Preferred Networks",
     orgUrl: "https://www.preferred.jp/en/",
     period: "Apr 2023 — May 2024",
     location: "Tokyo",
-    highlights: [
-      "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform.",
-      "Led multi-GPU, multi-cloud workloads on Kubernetes multi-cluster.",
-      "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel.",
-      "Delivered backend systems and data pipelines supporting product and business use cases.",
+    positions: [
+      {
+        name: "Senior Software Engineer",
+        period: "Apr 2023 — May 2024",
+        highlights: [
+          "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
+          "Led multi-GPU, multi-cloud workloads on Kubernetes multi-cluster.",
+          "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel.",
+          "Delivered backend systems and data pipelines supporting product and business use cases.",
+        ],
+      },
     ],
   },
   {
-    role: "Customer Engineer — Google Cloud (Gaming, Media & Entertainment)",
     org: "Google Cloud Japan",
     orgUrl: "https://cloud.google.com/",
     period: "Jun 2021 — Mar 2023",
     location: "Tokyo",
-    highlights: [
-      "Advised enterprise customers on cloud architecture, migration, and modernization.",
-      "Designed and prototyped solutions using GCP across application and ML domains.",
-      "Resolved 200+ technical issues across customer engagements.",
-      "Led technical strategy for customer transformation and platform adoption.",
+    positions: [
+      {
+        name: "Customer Engineer (Gaming, Media & Entertainment)",
+        period: "Jun 2021 — Mar 2023",
+        highlights: [
+          "Advised enterprise customers on cloud architecture, migration strategy and tooling, and modernization.",
+          "Resolved 200+ technical issues across customer engagements.",
+          "Managed the technical side of go-to-market strategy, identifying customers' key objections and resolving technical blockers.",
+          "Designed, prototyped, and demonstrated Google Cloud integrations for application and ML workloads in customer and partner environments.",
+          "Built public demos, including game-server orchestration with Agones and Open Match and a Cloud Spanner load-testing app.",
+        ],
+      },
     ],
   },
   {
@@ -192,30 +204,40 @@ export const experience: Experience[] = [
         name: "Cloud Architect",
         period: "Oct 2019 — May 2021",
         highlights: [
-          "Led cloud adoption strategy across AWS and GCP and advised engineering teams across the Recruit group, focusing on security architecture and enterprise-scale rollout.",
+          "Led cloud adoption strategy across AWS and GCP, focusing on security architecture and enterprise-scale rollout.",
+          "Advised engineers across the Recruit group on cloud-native architecture.",
         ],
       },
       {
-        name: "Software / Site Reliability Engineer",
-        period: "Oct 2018 — Mar 2021",
+        name: "Lead Site Reliability Engineer",
+        period: "Mar 2019 — Mar 2021",
         highlights: [
-          "Built and operated backend systems for two large-scale matching services using Spring Boot and cloud infrastructure.",
-          "Led migration from private cloud (VMware) to AWS-based cloud-native architecture, improving scalability and operational efficiency.",
-          "Improved system reliability through monitoring, performance tuning, and operational enhancements.",
+          "Started and led the SRE team for two matchmaking services, Zexy Enmusubi and Zexy Koimusubi.",
+          "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency.",
+          "Established monitoring and alert response practices across the services, and tuned application performance.",
+        ],
+      },
+      {
+        name: "Software Engineer",
+        period: "Oct 2018 — Mar 2019",
+        highlights: [
+          "Developed new features for Zexy Enmusubi and Zexy Koimusubi, with Spring Boot on the backend and React on the frontend.",
+          "Migrated full-text search from the database to Elasticsearch.",
+          "Built bot detection that identifies unauthorized user access, based on log analysis in Splunk.",
         ],
       },
       {
         name: "Security Engineer",
         period: "Oct 2017 — Sep 2018",
         highlights: [
-          "Analyzed logs and developed detection systems for account takeover and fraudulent behavior using Splunk.",
-          "Led a 10-person project evaluating account-takeover countermeasures, including building the attack tooling and target application for internal testing.",
+          "Led a 10-person project evaluating account-takeover countermeasures, including building the attack tooling (Python, Selenium) and target application for internal testing.",
+          "Analyzed access, application, and authentication logs in Splunk to detect credential stuffing and fraudulent activity that the web application firewall missed, using heuristics, statistics, and classical machine learning.",
         ],
       },
     ],
   },
   {
-    org: "NTT Communications (NTT DOCOMO BUSINESS)",
+    org: "NTT Communications (NTT Docomo Business)",
     orgUrl: "https://www.ntt.com/en/index.html",
     period: "Apr 2013 — Sep 2017",
     location: "Tokyo",
@@ -224,9 +246,9 @@ export const experience: Experience[] = [
         name: "Network Research Engineer",
         period: "Jul 2015 — Sep 2017",
         highlights: [
-          "Designed and developed a traffic control system for network services such as DDoS protection, cloud WAF, and content caching; the traffic-control method is reflected in a public patent application.",
-          "Researched and tested BGP Flowspec for mitigating cyber attacks, in collaboration with universities.",
-          "Operated and supported a DDoS protection service for multi-homed environments.",
+          "Led the design and development of a traffic control system for DDoS protection, cloud WAF, and content caching; the method is described in a published patent application.",
+          "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications.",
+          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers.",
         ],
       },
       {
@@ -234,7 +256,7 @@ export const experience: Experience[] = [
         period: "Jul 2013 — Sep 2017",
         note: "concurrent, ~20% time",
         highlights: [
-          "Designed and built two internal on-premises platforms from scratch: a VMware-based IaaS and a Kubernetes-based container platform — both adopted as long-running production infrastructure.",
+          "Designed and built two internal on-premises platforms from scratch: a VMware-based IaaS and a Kubernetes-based container platform — both adopted as long-running production infrastructure. Also managed the container platform project.",
           "Operated email, DNS, NTP, and KVM servers.",
         ],
       },
@@ -242,7 +264,7 @@ export const experience: Experience[] = [
         name: "Security Research Engineer",
         period: "Apr 2013 — Jun 2015",
         highlights: [
-          "Designed and developed a system for collecting and analyzing cyber-attack traffic.",
+          "Designed, developed, and operated a system for collecting and analyzing cyber-attack traffic, and reported the analysis results internally.",
         ],
       },
     ],
