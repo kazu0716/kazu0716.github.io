@@ -55,7 +55,7 @@ export type WritingItem = {
   date: string;
   kind: WritingKind;
   lang?: "ja";
-  /** English summary, or my role for items I did not write myself. */
+  /** What it covers, in one to three lines, plus my role if I did not write it. */
   note?: string;
   /** Secondary links shown next to the outlet (e.g. the event's session page). */
   links?: { label: string; url: string }[];
@@ -514,8 +514,10 @@ export const writing: WritingItem[] = [
     date: "2026-12",
     kind: "Talk",
     lang: "ja",
+    note: "A conversation with Turing's CTO about running more than 1,000 GPUs across four environments with a team of four: networking and storage for training, streaming data from S3, infrastructure as code, observability, and AI agents.",
     links: [
       { label: "transcript", url: "https://turipo.tur.ing/techtalk48/" },
+      inEnglish("https://turipo.tur.ing/techtalk48/"),
     ],
   },
   {
@@ -526,6 +528,8 @@ export const writing: WritingItem[] = [
     date: "2026-10",
     kind: "Interview",
     lang: "ja",
+    note: "A fellow infrastructure engineer and I talk about why we joined Turing, how we investigate stalled training jobs across the application, storage, and network, and how running each cluster shapes the next design.",
+    links: [inEnglish("https://turipo.tur.ing/infrastructure-interview-202610/")],
   },
   {
     title:
@@ -534,6 +538,7 @@ export const writing: WritingItem[] = [
     outlet: "Google Cloud product page — customer quote",
     date: "2026-10",
     kind: "Quote",
+    note: "My quote on why Turing uses Managed Lustre: training data stays in Cloud Storage, about 4.4 million objects are imported in under an hour, and training jobs then read them at high speed.",
   },
   {
     title:
@@ -543,6 +548,7 @@ export const writing: WritingItem[] = [
     date: "2026-10",
     kind: "Article",
     lang: "ja",
+    note: "Six problems we hit running Slurm on Amazon SageMaker HyperPod, including skipped setup steps, overwritten settings, leftover processes, and memory limits. Covers what we changed and which results we could confirm at the time of writing.",
     links: [inEnglish("https://zenn.dev/turing_motors/articles/hyperpod-again-part2-hyperpod-slurm")],
   },
   {
@@ -564,6 +570,7 @@ export const writing: WritingItem[] = [
     date: "2026-09",
     kind: "Talk",
     lang: "ja",
+    note: "How a small team runs more than 1,000 GPUs across on-premises and cloud clusters: a shared three-layer configuration design (boot image, startup script, Ansible), changes that do not interrupt training jobs, and where AI agents help.",
     links: [
       {
         label: "session",
@@ -590,6 +597,7 @@ export const writing: WritingItem[] = [
     date: "2026-02",
     kind: "Article",
     lang: "ja",
+    note: "How we moved a GPU cluster on Amazon SageMaker HyperPod to another AWS region and ran it, and what our mistakes taught us about infrastructure as code, cost, and observability. The cluster trained the model behind Turing's 30-minute drive in Tokyo.",
     links: [inEnglish("https://zenn.dev/turing_motors/articles/588954c08dccc0")],
   },
   {
@@ -597,10 +605,11 @@ export const writing: WritingItem[] = [
       "DMM.com：これからのビジネスを担う動画配信サービスの提供と、データ分析基盤のモダナイズを Google Cloud で実施",
     url: "https://cloud.google.com/blog/ja/topics/customers/dmmcom-modernising-the-data-analytics-infrastructure-with-google-cloud",
     outlet: "Google Cloud Blog — customer story",
-    note: "As a Google Cloud Customer Engineer, I supported DMM.com from the earliest stage of the sales process through product launch.",
+    note: "How DMM.com built its video streaming service, DMM TV, on GKE and Cloud Spanner and began moving its data analytics to BigQuery, with Looker for reporting. As a Google Cloud Customer Engineer, I supported DMM.com from the earliest stage of the sales process through product launch.",
     date: "2023-04",
     kind: "Article",
     lang: "ja",
+    links: [inEnglish("https://cloud.google.com/blog/ja/topics/customers/dmmcom-modernising-the-data-analytics-infrastructure-with-google-cloud")],
   },
   {
     title:
@@ -609,6 +618,7 @@ export const writing: WritingItem[] = [
     outlet: "US Patent 11,582,142 (co-inventor) — NTT Communications Corporation",
     date: "2023-02",
     kind: "Patent",
+    note: "A routing method that splits the path between a customer's network and the Internet, so that some traffic passes through a processing device, for example to block DDoS attacks, and the rest goes directly.",
     links: [
       { label: "JP 6416839", url: "https://patents.google.com/patent/JP6416839B2/en" },
       { label: "EP 3499814", url: "https://patents.google.com/patent/EP3499814B1/en" },
@@ -621,6 +631,7 @@ export const writing: WritingItem[] = [
     date: "2022-12",
     kind: "Article",
     lang: "ja",
+    note: "A beginner's guide to running jobs at a set time on Google Cloud with Cloud Tasks and Cloud Scheduler. It also explains how Cloud Tasks differs from Pub/Sub.",
     links: [inEnglish("https://zenn.dev/google_cloud_jp/articles/e35fbe793efb5b")],
   },
   {
@@ -631,6 +642,8 @@ export const writing: WritingItem[] = [
     date: "2022-05",
     kind: "Blog",
     lang: "ja",
+    note: "What I learned in the year it took me to reach green rank on AtCoder, a competitive programming site: how I studied algorithms and data structures, where I got stuck, and how I fit it around work and family.",
+    links: [inEnglish("https://kazu0716.hatenablog.com/entry/2022/05/03/232335")],
   },
   {
     title: "serverless frameworkを使って、cloud functionを立ち上げてみた",
@@ -639,6 +652,8 @@ export const writing: WritingItem[] = [
     date: "2020-09",
     kind: "Blog",
     lang: "ja",
+    note: "Deploying a Google Cloud Function with the Serverless Framework, and why I prefer it to Zappa: it supports several clouds and languages.",
+    links: [inEnglish("https://kazu0716.hatenablog.com/entry/2020/09/21/003222")],
   },
   {
     title: "FaaSのIaCに関して「Zappa」で立ち向かってみる",
@@ -647,6 +662,8 @@ export const writing: WritingItem[] = [
     date: "2019-12",
     kind: "Blog",
     lang: "ja",
+    note: "Managing AWS Lambda functions as code with Zappa, using a scheduled job that checks whether external sites are up and sends the results to Datadog.",
+    links: [inEnglish("https://kazu0716.hatenablog.com/entry/2019/12/19/145918")],
   },
   {
     title: "大量の画像の中から同一画像を探す方法",
@@ -655,6 +672,8 @@ export const writing: WritingItem[] = [
     date: "2018-12",
     kind: "Blog",
     lang: "ja",
+    note: "Finding identical images with perceptual hashing, using the image-match library and Elasticsearch. Ten searches over about 21,000 images took about 1.4 seconds on a local machine.",
+    links: [inEnglish("https://kazu0716.hatenablog.com/entry/2018/12/02/212419")],
   },
   {
     title: "Black Hat USA 2018 / DEFCON 26 へ参加して来ました",
@@ -663,6 +682,8 @@ export const writing: WritingItem[] = [
     date: "2018-08",
     kind: "Article",
     lang: "ja",
+    note: "My report from Black Hat USA 2018 and DEF CON 26 in Las Vegas: a two-day training course on machine learning for security, and sessions on stealing data from air-gapped PCs and on social engineering.",
+    links: [inEnglish("https://techblog.recruit.co.jp/article-148/")],
   },
   {
     title:
@@ -672,6 +693,7 @@ export const writing: WritingItem[] = [
     date: "2017-03",
     kind: "Paper",
     lang: "ja",
+    note: "\"DDoS Attacks Today and Protection at Backbone Network\": how DDoS attacks work, how NTT Communications protected its Internet backbone against them, and examples of real responses. I was the first author.",
   },
   {
     title: "More posts on EAFP",
@@ -680,6 +702,8 @@ export const writing: WritingItem[] = [
     date: "—",
     kind: "Blog",
     lang: "ja",
+    note: "More posts from my personal blog, mostly my Python solutions to AtCoder contests.",
+    links: [inEnglish("https://kazu0716.hatenablog.com/?page=1616949973")],
   },
 ];
 
