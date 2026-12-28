@@ -101,6 +101,7 @@ export const navItems = [
 export const about: string[] = [
   "I'm a software engineer specializing in AI infrastructure — GPU clusters and ML platforms. At Turing, I joined the MLOps team in October 2025 and moved to the infrastructure team in July 2026. Our small team builds and operates 1,000+ GPUs of Slurm-based training infrastructure across on-prem, a domestic GPU cloud, AWS, and Google Cloud for fully autonomous driving development.",
   "Before Turing, I worked across SRE at Splunk (Cisco), ML platform engineering at Preferred Networks on MATLANTIS, customer engineering at Google Cloud, and backend / SRE / security engineering at Recruit and NTT Communications.",
+  "Along the way, I've led agile teams, worked as a Scrum Master, and collaborated with globally distributed teams across the US, Europe, and Asia.",
 ];
 
 export const experience: Experience[] = [
@@ -582,7 +583,8 @@ export const writing: WritingItem[] = [
 
 export const certifications: Certification[] = [
   { name: "TOEIC IP 865 / 990", note: "Issued Oct 2024" },
-  { name: "Splunk Core Certified Consultant", note: "expires Feb 2028" },
+  { name: "Splunk Core Certified Consultant", note: "expires May 2028" },
+  { name: "Splunk Cloud Certified Admin", note: "expires Feb 2028" },
   { name: "Splunk Enterprise Certified Architect", note: "expires Aug 2027" },
   { name: "Information Security Specialist (IPA Japan)", note: "Issued Oct 2014" },
   { name: "Google Cloud Certified Professional Cloud Developer", note: "expired Nov 2023" },
