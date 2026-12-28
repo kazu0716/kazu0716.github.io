@@ -169,7 +169,7 @@ export const experience: Experience[] = [
         highlights: [
           "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
           "Led multi-GPU, multi-cloud workloads on Kubernetes multi-cluster.",
-          "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel.",
+          "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel, and contributed to the Loki-based logging platform.",
           "Delivered backend systems and data pipelines supporting product and business use cases.",
         ],
       },
@@ -189,6 +189,7 @@ export const experience: Experience[] = [
           "Resolved 200+ technical issues across customer engagements.",
           "Managed the technical side of go-to-market strategy, identifying customers' key objections and resolving technical blockers.",
           "Designed, prototyped, and demonstrated Google Cloud integrations for application and ML workloads in customer and partner environments.",
+          "Proposed solutions using Redis, Dataflow, and TensorFlow for customer workloads.",
           "Built public demos, including game-server orchestration with Agones and Open Match and a Cloud Spanner load-testing app.",
         ],
       },
@@ -213,8 +214,9 @@ export const experience: Experience[] = [
         period: "Mar 2019 — Mar 2021",
         highlights: [
           "Started and led the SRE team for two matchmaking services, Zexy Enmusubi and Zexy Koimusubi.",
-          "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency.",
+          "Led migration from private cloud (VMware) to AWS, moving from a VM-based to a cloud-native architecture and improving scalability and operational efficiency; the data migration involved Aurora and Redis.",
           "Established monitoring and alert response practices across the services, and tuned application performance.",
+          "Served as the team's Scrum Master and analyzed its ways of working.",
         ],
       },
       {
@@ -224,6 +226,7 @@ export const experience: Experience[] = [
           "Developed new features for Zexy Enmusubi and Zexy Koimusubi, with Spring Boot on the backend and React on the frontend.",
           "Migrated full-text search from the database to Elasticsearch.",
           "Built bot detection that identifies unauthorized user access, based on log analysis in Splunk.",
+          "Built a system from scratch with Flask, and worked with Aurora and Redis.",
         ],
       },
       {
@@ -248,7 +251,8 @@ export const experience: Experience[] = [
         highlights: [
           "Led the design and development of a traffic control system for DDoS protection, cloud WAF, and content caching; the method is described in a published patent application.",
           "Researched and tested BGP Flowspec for mitigating cyber attacks with several universities, for a report to Japan's Ministry of Internal Affairs and Communications.",
-          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers.",
+          "Operated a pre-production DDoS protection service for multi-homed environments and supported its customers, analyzing DDoS attacks with NetFlow / sFlow.",
+          "Built systems from scratch with Flask, developed a system for operating network protocols with Django, and set up IPsec connections.",
         ],
       },
       {
@@ -265,13 +269,14 @@ export const experience: Experience[] = [
         period: "Apr 2013 — Jun 2015",
         highlights: [
           "Designed, developed, and operated a system for collecting and analyzing cyber-attack traffic, and reported the analysis results internally.",
+          "Collected honeypot logs with Fluentd and made them available for analysis in Elasticsearch and Kibana.",
         ],
       },
     ],
   },
 ];
 
-/** Core skills only; project-specific tools live in the project tags. */
+/** Core skills, always visible. */
 export const skillGroups: SkillGroup[] = [
   {
     title: "GPU & ML Infrastructure",
@@ -341,6 +346,28 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+/** Hands-on experience outside the core set; folded in Skills. */
+export const moreSkills: string[] = [
+  "JavaScript",
+  "PHP",
+  "REST",
+  "NestJS",
+  "Gin",
+  "Flask",
+  "Django",
+  "Aurora",
+  "Redis",
+  "Databricks",
+  "Dataflow",
+  "TensorFlow",
+  "New Relic",
+  "Loki",
+  "Fluentd",
+  "IPsec",
+  "NetFlow / sFlow",
+  "Agile / Scrum",
+];
+
 export const projects: Project[] = [
   {
     name: "Technical Advisor — E-commerce Platform for trading card game",
@@ -348,7 +375,7 @@ export const projects: Project[] = [
     period: "2023 — Present",
     description:
       "Designed and built an e-commerce platform using NestJS, AWS, and PostgreSQL, and advised on architecture and engineering strategy. Now in occasional contact as an advisor.",
-    tags: ["NestJS", "AWS", "PostgreSQL", "Architecture"],
+    tags: ["NestJS", "PHP", "AWS", "PostgreSQL", "Architecture"],
   },
   {
     name: "Backend Services — Real Estate Tech",
