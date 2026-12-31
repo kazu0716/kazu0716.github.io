@@ -459,7 +459,7 @@ export const projects: Project[] = [
     role: "Full-Stack Engineer",
     period: "2020",
     description:
-      "Designed and built an early-stage prototype for a healthcare-related workflow, including mobile and backend components.",
+      "Designed and built part of an early-stage prototype for a healthcare-related workflow, including mobile and backend components.",
     tags: [
       "React Native",
       "TypeScript",
