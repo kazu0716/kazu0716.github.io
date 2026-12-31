@@ -178,7 +178,10 @@ export const experience: Experience[] = [
         name: "Senior Software Engineer",
         period: "Apr 2023 — May 2024",
         highlights: [
-          "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
+          {
+            text: "Developed MATLANTIS, an enterprise-scale atomic-level simulation platform, as a full-stack engineer, project lead, and project owner.",
+            links: [{ label: "MATLANTIS", url: "https://matlantis.com/en/" }],
+          },
           "Led the development of multi-GPU inference workloads across multiple Kubernetes clusters and cloud providers.",
           "Built infrastructure and tooling using Terraform, Kubernetes, and Bazel, and contributed to the Loki-based logging platform.",
           "Delivered backend systems and data pipelines supporting product and business use cases.",
